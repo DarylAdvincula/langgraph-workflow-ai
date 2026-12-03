@@ -1,0 +1,11 @@
+{
+    "ollama": {
+        "model": "qwen3:4b-instruct",
+        "temperature": 0.0,
+        "reasoning": false
+    },
+    "folders": {
+        "eod": null,
+        "ticket_environment": null
+    }
+}
