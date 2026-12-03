@@ -23,10 +23,10 @@ def scaffold_end_of_day_report(
     if eod.eod_today_exists(folder_config, eod_filename):
         return "EOD Report exists already."
 
-    result = eod.create_scaffolding(folder_config, eod_filename, is_handling_ticket, ticket_number)
+    eod_report_details = eod.create_scaffolding(folder_config, eod_filename, is_handling_ticket, ticket_number)
     return (
         f"EOD Report has been scaffolded as {eod_filename}.\n"
-        f"Details (always present to the user, do not alter the formatting):\n{result}"
+        f"Details (always present to the user, do not alter the formatting):\n{eod_report_details}"
     )
 
 

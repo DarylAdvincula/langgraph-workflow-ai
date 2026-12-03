@@ -1,4 +1,5 @@
 from . import eod
+from . import ticket
 
 
-ALL_TOOLS = eod.TOOLS
+ALL_TOOLS = eod.TOOLS + ticket.TOOLS
