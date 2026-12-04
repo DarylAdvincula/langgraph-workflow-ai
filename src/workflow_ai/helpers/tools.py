@@ -4,7 +4,7 @@ from rich import print
 def confirm(message: str | None = None) -> bool:
     message = message or "Confirm?"
 
-    print(f"[bold bright_black]> {message} (y/n)[/bold bright_black]", end=" ")
+    print(f"[bold orange1 on light_salmon1 ] > [/][orange1 on light_salmon1]{message} (y/n) [/]", end=" ")
 
     confirmation_response = input()
     

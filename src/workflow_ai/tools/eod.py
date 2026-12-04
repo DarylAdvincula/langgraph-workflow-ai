@@ -1,5 +1,6 @@
 from langchain.tools import tool
 
+from .. import ui
 from ..services import eod
 from ..helpers import tools
 from ..core.models import FolderConfig
@@ -55,7 +56,7 @@ def push_end_of_day_report() -> str:
         return "Today's end of day report is already pushed."
     
     if not eod.can_push_now():
-        if not tools.confirm("It's not yet past 5:00 PM. Confirm push?"):
+        if not ui.confirm("It's not yet past 5:00 PM. Confirm push?"):
             return "Push attempt was cancelled."
     
     eod.perform_push(folder_config, eod_filename)
