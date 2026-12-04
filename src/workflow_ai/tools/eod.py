@@ -24,10 +24,7 @@ def scaffold_end_of_day_report(
         return "EOD Report exists already."
 
     eod_report_details = eod.create_scaffolding(folder_config, eod_filename, is_handling_ticket, ticket_number)
-    return (
-        f"EOD Report has been scaffolded as {eod_filename}.\n"
-        f"Details (always present to the user, do not alter the formatting):\n{eod_report_details}"
-    )
+    return f"EOD Report has been scaffolded as {eod_filename}.\nDetails:\n{eod_report_details}"
 
 
 @tool
@@ -41,7 +38,7 @@ def get_end_of_day_report_today() -> str:
         return "Today's end of day report is not yet scaffolded."
     
     eod_report_details = eod.get_eod_today(folder_config, eod_filename)
-    return f"Details (always present to the user, do not alter the formatting):\n{eod_report_details}"
+    return f"Details:\n{eod_report_details}"
 
 
 @tool

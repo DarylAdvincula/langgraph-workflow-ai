@@ -1,7 +1,8 @@
 from langchain.tools import tool
 
-from ..core.models import FolderConfig
+from ..helpers import tools
 from ..services import ticket
+from ..core.models import FolderConfig
 
 
 @tool
@@ -37,9 +38,25 @@ def scaffold_ticket_environment(
         is_pull_request_announced,
         is_rca_and_pot_completed
     )
-    return f"Details (always present to the user, do not alter the formatting):\n{ticket_environment_details}"
+    return f"Details:\n{ticket_environment_details}"
+
+
+@tool
+def delete_ticket_environment(ticket_number: str) -> str:
+    """Delete a ticket environment"""
     
+    folder_config = FolderConfig().load()
+    
+    if not ticket.ticket_environment_exists(folder_config, ticket_number):
+        return f"Ticket environment for ticket {ticket_number} exists already."
+
+    if not tools.confirm(f"Delete ticket {ticket_number}'s environment?"):
+        return f"Delete attempt was cancelled."
+    
+    ticket_environment_details = ticket.delete_ticket_environment(folder_config, ticket_number)
+    return f"Details:\n{ticket_environment_details}"
 
 TOOLS = [
     scaffold_ticket_environment,
+    delete_ticket_environment,
 ]

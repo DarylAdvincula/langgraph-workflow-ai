@@ -1,4 +1,5 @@
 import os
+import shutil
 
 from datetime import datetime
 
@@ -14,7 +15,18 @@ def get_ticket_environment_name(
     ticket_count_segment = str(environment_count + 1).rjust(6, "0")
     formatted_ticket_environment_name = f"{ticket_count_segment}-{ticket_number}"
     return formatted_ticket_environment_name
+
+
+def get_existing_ticket_environment_name(
+    folder_config: FolderConfig,
+    ticket_number: str
+) -> str:
+    ticket_environments = os.listdir(folder_config.ticket_environment)
     
+    for ticket_environment in ticket_environments:
+        if ticket_number in ticket_environment:
+            return ticket_environment
+
 
 def ticket_environment_exists(
     folder_config: FolderConfig,
@@ -129,3 +141,12 @@ def create_ticket_environment(
     return f"Scaffolded RCA and POT\n{scaffolded_rca_and_pot}\nScaffolded Notes\n{scaffolded_notes}"
 
 
+def delete_ticket_environment(
+    folder_config: FolderConfig,
+    ticket_number: str
+) -> str:
+    ticket_environment_name = get_existing_ticket_environment_name(folder_config, ticket_number)
+    ticket_environment_folder = folder_config.ticket_environment / ticket_environment_name
+    
+    shutil.rmtree(ticket_environment_folder)
+    return f"Deleted ticket environment \"{ticket_environment_name}\""

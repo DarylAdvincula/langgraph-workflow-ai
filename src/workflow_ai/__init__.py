@@ -15,9 +15,7 @@ def main() -> None:
     messages = []
     
     while True:
-        print("[bold green]>[/bold green]", end=" ")
-
-        user_message = input()
+        user_message = input("> ")
         
         if user_message.strip().lower() == "bye":
             break
