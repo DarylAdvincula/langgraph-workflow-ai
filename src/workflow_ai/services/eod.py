@@ -99,8 +99,8 @@ def perform_push(
     current_day = get_current_day(folder_config)
     commands = [
         ["git", "add", "."],
-        ["git", "push"],
         ["git", "commit", "-m", current_day],
+        ["git", "push"],
     ]
 
     for command in commands:
